@@ -4,7 +4,6 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
 const canvas = document.querySelector("#view");
 const status = document.querySelector("#status");
-const skeletonButton = document.querySelector("#skeleton");
 
 
 // 1. SCENE: an empty world. Units are metres, the same as in Blender.
@@ -82,12 +81,11 @@ async function loadFighter() {
   mixer.clipAction(stance).play();
 
   skeleton = new THREE.SkeletonHelper(fighter);
-  skeleton.visible = false;
+  skeleton.visible = false;                           // change to true to see the bones
   skeleton.material.depthTest = false;                // show the bones through the body
   scene.add(skeleton);
 
   status.textContent = `Loaded from Blender with ${bones} bones`;
-  skeletonButton.disabled = false;
 }
 
 loadFighter().catch((error) => {
@@ -96,15 +94,7 @@ loadFighter().catch((error) => {
 });
 
 
-// 6. BUTTON
-skeletonButton.onclick = () => {
-  skeleton.visible = !skeleton.visible;
-  skeletonButton.textContent = skeleton.visible ? "Hide skeleton" : "Show skeleton";
-  skeletonButton.setAttribute("aria-pressed", skeleton.visible);
-};
-
-
-// 7. THE LOOP: runs before every screen refresh, about 60 times a second.
+// 6. THE LOOP: runs before every screen refresh, about 60 times a second.
 function resize() {
   renderer.setSize(innerWidth, innerHeight);
   camera.aspect = innerWidth / innerHeight;

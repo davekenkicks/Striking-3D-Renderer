@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fighter viewer</title>
-<meta name="claude:search" content="An interactive 3D viewer showing a plain grey fighter figure in an orthodox kickboxing stance, made in Blender and loaded with three.js. Drag to orbit, scroll or pinch to zoom, and show the skeleton inside the body.">
+<meta name="claude:search" content="An interactive 3D viewer showing a plain grey fighter figure in an orthodox kickboxing stance, made in Blender and loaded with three.js. Drag to orbit, and scroll or pinch to zoom.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#d9d9d6,#232324);--ink:light-dark(#161616,#f1f1ee);--soft:light-dark(#4a4a48,#b9b9b4)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -19,9 +19,6 @@ footer{bottom:20px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
 h1{margin:0;font-size:24px;line-height:1.15;font-weight:700}
 p{margin:4px 0 0;color:var(--soft)}
 footer p{margin:0}
-button{pointer-events:auto;min-height:44px;padding:0 20px;border:0;border-radius:6px;background:var(--ink);color:var(--bg);font:inherit;font-weight:600;cursor:pointer}
-button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-button:disabled{opacity:.5;cursor:default}
 </style>
 
 <!-- Tells the browser where to find three.js when app.js says "three" -->
@@ -39,7 +36,6 @@ button:disabled{opacity:.5;cursor:default}
   <p id="status" role="status">Loading the fighter…</p>
 </header>
 <footer>
-  <button id="skeleton" aria-pressed="false" disabled>Show skeleton</button>
   <p>Drag to look around. Scroll or pinch to zoom.</p>
 </footer>
 <script type="module" src="app.js"></script>
