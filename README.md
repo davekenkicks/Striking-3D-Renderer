@@ -1,7 +1,7 @@
 # Fighter viewer
 
 - `App/index.html`: the page
-- `App/app.js`: the three.js code, in six numbered parts
+- `App/app.js`: the three.js code, in seven numbered parts
 - `App/fighter.glb`: the fighter, exported from Blender
 - `App/export_glb.py`: makes `fighter.glb` from the Blender file
 - `Models/fighter.blend`: the original Blender file

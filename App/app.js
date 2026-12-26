@@ -4,6 +4,8 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
 const canvas = document.querySelector("#view");
 const status = document.querySelector("#status");
+const panel = document.querySelector("#panel");
+const panelToggle = document.querySelector("#panel-toggle");
 
 
 // 1. SCENE: an empty world. Units are metres, the same as in Blender.
@@ -91,7 +93,14 @@ loadFighter().catch((error) => {
 });
 
 
-// 6. THE LOOP: runs before every screen refresh, about 60 times a second.
+// 6. PANEL: the arrow button opens and closes it. The CSS for "collapsed" is in index.html.
+panelToggle.onclick = () => {
+  const isCollapsed = panel.classList.toggle("collapsed");
+  panelToggle.setAttribute("aria-expanded", !isCollapsed);   // tells screen readers
+};
+
+
+// 7. THE LOOP: runs before every screen refresh, about 60 times a second.
 function resize() {
   renderer.setSize(innerWidth, innerHeight);
   camera.aspect = innerWidth / innerHeight;
