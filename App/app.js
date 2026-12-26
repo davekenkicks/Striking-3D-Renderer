@@ -63,9 +63,7 @@ async function loadFighter() {
   });
   const fighter = file.scene;                         // the body and its skeleton
 
-  let bones = 0;
   fighter.traverse((part) => {
-    if (part.isBone) bones += 1;
     if (part.isMesh) {
       part.castShadow = true;
       part.receiveShadow = true;
@@ -84,8 +82,7 @@ async function loadFighter() {
   skeleton.visible = false;                           // change to true to see the bones
   skeleton.material.depthTest = false;                // show the bones through the body
   scene.add(skeleton);
-
-  status.textContent = `Loaded from Blender with ${bones} bones`;
+  status.textContent = "";
 }
 
 loadFighter().catch((error) => {
