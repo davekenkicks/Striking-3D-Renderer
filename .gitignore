@@ -1,0 +1,13 @@
+# Blender automatic backups (.blend1, .blend2, ...)
+*.blend[0-9]*
+
+# If you install three.js with npm later
+node_modules/
+
+# Python
+__pycache__/
+.venv/
+
+# Windows
+Thumbs.db
+desktop.ini
