@@ -11,10 +11,13 @@ const panelToggle = document.querySelector("#panel-toggle");
 // 1. SCENE: an empty world. Units are metres, the same as in Blender.
 const scene = new THREE.Scene();
 
+// How far the fighter stands from the middle. He faces +Z, so a minus number is further back.
+const fighterZ = -1.5;
+
 
 // 2. CAMERA: where we look from. In three.js, Y is up (in Blender it was Z).
 const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
-camera.position.set(-3.1, 1.85, 5.45);                // far enough back to see the full body
+camera.position.set(-11.75, 3.28, 0.25);              // side view, from the fighter's right
 
 const controls = new OrbitControls(camera, canvas);   // drag to look around
 controls.target.set(0, 0.85, 0.05);
@@ -34,12 +37,13 @@ renderer.shadowMap.enabled = true;
 scene.add(new THREE.HemisphereLight(0xffffff, 0x777777, 1.6));
 
 const sun = new THREE.DirectionalLight(0xffffff, 2.4);
-sun.position.set(-1.2, 4, 3.6);
+sun.position.set(-1.2, 4, 3.6 + fighterZ);            // moves with the fighter, or he loses his shadow
+sun.target.position.z = fighterZ;
 sun.castShadow = true;
 sun.shadow.mapSize.set(2048, 2048);
 sun.shadow.normalBias = 0.02;
 Object.assign(sun.shadow.camera, { left: -2, right: 2, top: 2.5, bottom: -2 });
-scene.add(sun);
+scene.add(sun, sun.target);
 
 const floor = new THREE.Mesh(
   new THREE.PlaneGeometry(40, 40),
@@ -72,6 +76,7 @@ async function loadFighter() {
       part.frustumCulled = false;                     // always draw it, however it is posed
     }
   });
+  fighter.position.z = fighterZ;
   scene.add(fighter);
 
   // The stance came along as a movement that is one frame long. Playing it sets the pose.
