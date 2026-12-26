@@ -14,7 +14,7 @@ const scene = new THREE.Scene();
 
 // 2. CAMERA: where we look from. In three.js, Y is up (in Blender it was Z).
 const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
-camera.position.set(-2.4, 1.6, 4.2);
+camera.position.set(-3.1, 1.85, 5.45);                // far enough back to see the full body
 
 const controls = new OrbitControls(camera, canvas);   // drag to look around
 controls.target.set(0, 0.85, 0.05);
@@ -101,10 +101,14 @@ panelToggle.onclick = () => {
 
 
 // 7. THE LOOP: runs before every screen refresh, about 60 times a second.
+const panelHeightAtStart = panel.offsetHeight;
+
 function resize() {
   renderer.setSize(innerWidth, innerHeight);
   camera.aspect = innerWidth / innerHeight;
   camera.fov = camera.aspect < 0.75 ? 40 : 30;        // step back a little on phones
+  // Move the picture up, so the fighter is centred above the panel and not behind it.
+  camera.setViewOffset(innerWidth, innerHeight, 0, panelHeightAtStart / 2, innerWidth, innerHeight);
   camera.updateProjectionMatrix();
 }
 addEventListener("resize", resize);
